@@ -26,8 +26,9 @@ Fotos dos 10 modelos tiradas do site smartx.com.br e recortadas em 4:3 em volta 
 
 ## Conversão (shortcode do plugin)
 
-Na seção `#cotacao` há o `<div id="shortcode-cotacao">`. Cole ali o shortcode do plugin (ou o HTML que ele gera).
-Enquanto o div estiver vazio, aparece um **bloco provisório** que abre um e-mail para `smartx@smartx.com.br` já com os 6 dados da cotação (quantidade de ativos, tipo de bem, superfície, ambiente, base de cadastro, código atual), a etiqueta clicada e as UTMs/gclid. Para trocar o e-mail, edite `CONFIG.fallbackEmail`.
+Na seção `#cotacao` há um cartão **vazio**, reservado para o formulário: o `<div id="shortcode-cotacao">`. Cole ali o shortcode do plugin (ou o HTML que ele gera). O cartão tem altura mínima de 420–540 px para o layout não pular; se o formulário for mais alto, ele cresce junto.
+Dados sugeridos para o formulário (os mesmos do bloco "Dados que você pode enviar"): quantidade de ativos, tipo de bem, superfície, ambiente de uso, base de cadastro e código atual.
+UTMs, `gclid` e `keyword` ficam em `localStorage` (`sx_track`) e em `window.SX_TRACKING`, para o plugin preencher campos ocultos.
 
 ## Configuração (bloco `CONFIG` no fim do `index.html`)
 

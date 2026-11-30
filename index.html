@@ -360,13 +360,8 @@ table.choose{width:100%;border-collapse:collapse;font-size:15px}
 .contact-copy .checks{border-top:0;padding-top:0;margin-top:24px}
 .contact-copy .area{display:flex;align-items:center;gap:8px;margin-top:24px;font-size:14.5px;font-weight:600;color:var(--muted)}
 .contact-copy .area .ico{color:var(--amber-600)}
-.lead-box{min-height:240px;padding:clamp(22px,3vw,32px);border:1px solid var(--line);border-radius:var(--r-lg);background:#fff;box-shadow:var(--sh-md)}
-.slot-fallback{display:none}
-.lead-box.empty .slot-fallback{display:block}
-.slot-fallback h3{font-size:21px}
-.slot-fallback p{margin:8px 0 20px;font-size:15px;color:var(--muted)}
-.slot-fallback .btn{width:100%}
-.slot-fallback small{display:block;margin-top:14px;font-size:12.5px;color:var(--muted);text-align:center}
+/* Espaço reservado para o formulário do plugin (fica vazio até o shortcode entrar) */
+.lead-box{min-height:clamp(420px,38vw,540px);padding:clamp(22px,3vw,32px);border:1px solid var(--line);border-radius:var(--r-lg);background:#fff;box-shadow:var(--sh-md)}
 
 /* ---------- Rodapé ---------- */
 .site-footer{padding:48px 0 calc(32px + env(safe-area-inset-bottom));background:var(--ink-950);color:#9a9fa8;font-size:14px}
@@ -954,17 +949,8 @@ table.choose{width:100%;border-collapse:collapse;font-size:15px}
         <p class="area"><svg class="ico"><use href="#i-pin"/></svg>Atendimento em todo o Brasil · cobertura técnica nacional</p>
       </div>
       <div class="lead-box reveal d1" id="lead-box">
-        <!--
-          SHORTCODE DO PLUGIN: cole o shortcode (ou o HTML que ele gera) dentro do div abaixo.
-          Enquanto o div estiver vazio, aparece o bloco provisório (.slot-fallback).
-        -->
+        <!-- FORMULÁRIO: cole o shortcode do plugin (ou o HTML que ele gera) dentro do div abaixo. -->
         <div class="shortcode-slot" id="shortcode-cotacao"></div>
-        <div class="slot-fallback">
-          <h3>Envie os dados do seu patrimônio</h3>
-          <p>O e-mail já abre com os campos para você preencher: quantidade de ativos, tipo de bem, superfície, ambiente, base de cadastro e código atual.</p>
-          <a class="btn" href="#" id="fallback-mail" data-cta="cotacao-email">Enviar por e-mail <svg class="ico"><use href="#i-arrow"/></svg></a>
-          <small>smartx@smartx.com.br</small>
-        </div>
       </div>
     </div>
   </section>
@@ -996,11 +982,7 @@ var CONFIG = {
   // ID do Google Tag Manager (ex.: "GTM-XXXXXXX"). Vazio = não carrega.
   gtmId: "",
   // Link da política de privacidade
-  privacyUrl: "https://www.smartx.com.br/politica-de-privacidade",
-  // E-mail usado só no bloco provisório, enquanto o shortcode do plugin não estiver instalado
-  fallbackEmail: "smartx@smartx.com.br",
-  campanha: "01 — Gestão Patrimonial RFID",
-  grupo: "Gestão de Ativos e Etiquetas RFID"
+  privacyUrl: "https://www.smartx.com.br/politica-de-privacidade"
 };
 
 /* GTM */
@@ -1012,7 +994,7 @@ window.dataLayer = window.dataLayer || [];
 document.getElementById('ano').textContent = new Date().getFullYear();
 document.querySelectorAll('[data-privacy]').forEach(function(a){ a.href = CONFIG.privacyUrl; });
 
-/* Rastreamento: UTMs, gclid e palavra-chave (guardados por 90 dias) */
+/* Rastreamento: UTMs, gclid e palavra-chave (guardados por 90 dias em localStorage "sx_track" e em window.SX_TRACKING, para o formulário usar em campos ocultos) */
 var TRACK_KEYS = ['utm_source','utm_medium','utm_campaign','utm_term','utm_content','gclid','keyword','matchtype','adgroup','campaign'];
 var TRACKING = (function(){
   var data = {};
@@ -1023,6 +1005,7 @@ var TRACKING = (function(){
   delete data._exp;
   return data;
 })();
+window.SX_TRACKING = TRACKING;
 
 /* Fotos de aplicação: entram sozinhas quando o arquivo existir em assets/ */
 document.querySelectorAll('[data-img]').forEach(function(el){
@@ -1030,30 +1013,6 @@ document.querySelectorAll('[data-img]').forEach(function(el){
   im.onload = function(){ el.style.backgroundImage = 'url("'+src+'")'; el.classList.add('loaded'); };
   im.src = src;
 });
-
-/* Shortcode: se o slot estiver vazio, mostra o bloco provisório (e-mail com os 6 dados + etiqueta clicada) */
-var buildMail = (function(){
-  var box = document.getElementById('lead-box'), slot = document.getElementById('shortcode-cotacao');
-  if (!slot.children.length && !slot.textContent.trim()) box.classList.add('empty');
-  var mail = document.getElementById('fallback-mail');
-  return function(produto){
-    var subject = 'Cotação — tag RFID para patrimônio' + (produto ? ' (' + produto + ')' : '');
-    var body = [
-      'Nome:', 'Empresa:', 'Telefone:', '',
-      'Etiqueta de interesse: ' + (produto || ''),
-      'Quantidade de ativos (estimativa já serve):',
-      'Tipo de bem (máquinas, TI, mobiliário):',
-      'Superfície (metal ou não metal):',
-      'Ambiente de uso (onde o bem fica):',
-      'Base de cadastro (planilha ou sistema):',
-      'Código atual (código interno do bem):', '', '---',
-      'Origem: ' + CONFIG.campanha + ' / ' + CONFIG.grupo
-    ];
-    Object.keys(TRACKING).forEach(function(k){ body.push(k + ': ' + TRACKING[k]); });
-    mail.href = 'mailto:' + CONFIG.fallbackEmail + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body.join('\n'));
-  };
-})();
-buildMail('');
 
 /* Interface */
 (function(){
@@ -1108,12 +1067,10 @@ buildMail('');
   $$('.faq details').forEach(function(d){ d.addEventListener('toggle', function(){ if (d.open) dataLayer.push({event:'faq_open', pergunta:d.querySelector('summary').textContent.trim()}); }); });
 })();
 
-/* Cliques em CTA (a etiqueta clicada vai para o e-mail provisório) */
+/* Cliques em CTA (local e etiqueta clicada vão para o dataLayer) */
 document.addEventListener('click', function(e){
   var c = e.target.closest('[data-cta]'); if(!c) return;
-  var produto = c.getAttribute('data-produto') || '';
-  dataLayer.push({event:'cta_click', cta_local:c.getAttribute('data-cta'), produto:produto});
-  if (produto && c.getAttribute('href') === '#cotacao') buildMail(produto);
+  dataLayer.push({event:'cta_click', cta_local:c.getAttribute('data-cta'), produto:c.getAttribute('data-produto') || ''});
 });
 </script>
 </body>
