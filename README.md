@@ -52,7 +52,7 @@ Fotos dos 10 modelos tiradas do site smartx.com.br e recortadas em 4:3 em volta 
 
 ## Rastreamento (`data-cta`, para configurar no GTM/GA4)
 
-`header-cta` · `hero-primary` · `hero-secondary` · `hero-linha-off-metal` · `hero-linha-on-off-metal` · `hero-linha-on-metal` · `linhas-off-metal` · `linhas-on-off-metal` · `linhas-on-metal` · `linhas-comparar` (link para a tabela) · `especificacoes-smtx4818` … `especificacoes-smtx6818` (botão "Cotar" de cada um dos 10 modelos) · `especificacoes-cta` · `processo-cta` · `faixa-cta`
+`header-cta` · `hero-primary` · `hero-secondary` · `hero-linha-off-metal` · `hero-linha-on-off-metal` · `hero-linha-on-metal` · `linhas-off-metal` · `linhas-on-off-metal` · `linhas-on-metal` · `linhas-comparar` (link para a tabela) · `especificacoes-smtx4818` … `especificacoes-smtx6818` (botão "Cotar" de cada um dos 10 modelos) · `especificacoes-cta` · `processo-cta` · `faixa-cta` · `cotacao-cta` (botão "Falar com especialista" da cotação)
 
 ## Configuração (bloco `CONFIG` no `<script>` final)
 
