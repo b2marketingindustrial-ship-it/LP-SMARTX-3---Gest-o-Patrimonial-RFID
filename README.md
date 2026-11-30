@@ -58,6 +58,7 @@ Tokens **provisórios** (grafite + âmbar do "X" do logo) no `:root`, iguais aos
 ## Pendências
 
 - Shortcode do plugin, GTM e hex oficiais de cor.
+- Domínio: ligar `lp.smartx.com.br/etiquetas-rfid` a este projeto (hoje responde só no endereço `.vercel.app`).
 - Fotos de aplicação (4).
 - **Confirmar com o cliente:**
   - liberar os números 95% / 100% / 0 para esta LP (ver "Números");
@@ -70,4 +71,5 @@ Tokens **provisórios** (grafite + âmbar do "X" do logo) no `:root`, iguais aos
 
 ## Deploy
 
-Vercel, no mesmo modelo da LP 4: importar este repositório como projeto novo; todo push na `main` publica em produção.
+Vercel (projeto `lp-3-gestao-patrimonial-rfid`), conectada a este repositório: todo push na `main` publica em produção.
+Endereço provisório: https://lp-3-gestao-patrimonial-rfid.vercel.app/etiquetas-rfid. A URL final `lp.smartx.com.br/etiquetas-rfid` depende de apontar o domínio da Smartx.
