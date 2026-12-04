@@ -6,3 +6,5 @@ desktop.ini
 .vercel
 node_modules/
 .env*
+
+dist/
