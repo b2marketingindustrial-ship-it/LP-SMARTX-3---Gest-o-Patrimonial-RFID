@@ -60,6 +60,7 @@
     {
       "@type": "FAQPage",
       "mainEntity": [
+        {"@type": "Question", "name": "O que é RFID?", "acceptedAnswer": {"@type": "Answer", "text": "RFID (identificação por radiofrequência) é uma tecnologia que identifica itens por ondas de rádio. Cada item recebe uma etiqueta com chip e antena, que guarda um código único. O leitor capta esses códigos sem contato e sem precisar ver a etiqueta, vários de uma vez."}},
         {"@type": "Question", "name": "Como funciona o inventário patrimonial RFID?", "acceptedAnswer": {"@type": "Answer", "text": "Cada bem recebe um identificador único, capturado por leitores e associado ao cadastro do ativo."}},
         {"@type": "Question", "name": "Qual a diferença entre tag On Metal e Off Metal?", "acceptedAnswer": {"@type": "Answer", "text": "A On Metal é feita para ser aplicada sobre metal sem interferência no sinal. A Off Metal é para superfícies não metálicas, como mobília e impressoras. As SMTX5515, SMTX9522 e SMTX10534 servem para os dois tipos de superfície."}},
         {"@type": "Question", "name": "Qual tag usar em máquinas metálicas?", "acceptedAnswer": {"@type": "Answer", "text": "Tags On Metal, especificadas conforme superfície, ambiente e distância de leitura. Para fixação com parafuso, há as SMTX8520 e SMTX6818."}},
@@ -645,6 +646,11 @@ main>section.bgw{--sec-bg:#fff}main>section.bgs{--sec-bg:#f5f5f3}
 .step{grid-template-columns:56px 1fr auto!important;padding:26px 0!important}
 .step .s-ico{grid-column:3;align-self:center;width:48px!important;height:48px!important;padding:12px!important;border-radius:12px!important;background:#fff1d6!important;color:#e08f00!important;margin:0 0 0 16px!important;opacity:1!important}
 @media (max-width:980px){.step{grid-template-columns:44px 1fr auto!important}.step .s-ico{display:none!important}}
+/* ===== Clientes em destaque: Riachuelo, Renner e Havan em cartões maiores, antes do carrossel ===== */
+.logos-featured{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0 0 16px;padding:0;list-style:none}
+.logos-featured li{display:grid;place-items:center;height:128px;padding:0 18px;border:1px solid #e6e7ea;border-radius:16px;background:#fff;box-shadow:0 18px 34px -26px rgba(14,16,19,.32)}
+.logos-featured img{display:block;width:auto;height:var(--h);max-width:100%;object-fit:contain}
+@media (max-width:640px){.logos-featured{grid-template-columns:1fr;gap:10px;margin-bottom:12px}.logos-featured li{height:76px}.logos-featured img{height:calc(var(--h) * .72)}}
 </style>
 </head>
 <body>
@@ -752,6 +758,11 @@ main>section.bgw{--sec-bg:#fff}main>section.bgs{--sec-bg:#f5f5f3}
         <div class="stat reveal d2"><b>10M+</b><span>tags RFID implantadas</span></div>
       </div>
       <p class="logos-title">Empresas que confiam na Smartx</p>
+      <ul class="logos-featured" aria-label="Clientes em destaque">
+        <li><img src="assets/clientes/riachuelo.webp" alt="Riachuelo" width="360" height="44" loading="lazy" style="--h:30px"></li>
+        <li><img src="assets/clientes/renner.webp" alt="Renner" width="360" height="66" loading="lazy" style="--h:44px"></li>
+        <li><img src="assets/clientes/havan.webp" alt="Havan" width="209" height="120" loading="lazy" style="--h:88px"></li>
+      </ul>
       <div class="marquee" aria-label="Logos de clientes">
         <div class="marquee-track">
           <ul>
@@ -1078,6 +1089,7 @@ main>section.bgw{--sec-bg:#fff}main>section.bgs{--sec-bg:#f5f5f3}
         <h2 id="faq-title">Dúvidas sobre <em>tag RFID para patrimônio</em></h2>
       </div>
       <div class="faq-list">
+        <details class="reveal"><summary>O que é RFID?<svg class="ico"><use href="#i-plus"/></svg></summary><p class="ans">RFID (identificação por radiofrequência) é uma tecnologia que identifica itens por ondas de rádio. Cada item recebe uma etiqueta com chip e antena, que guarda um código único. O leitor capta esses códigos sem contato e sem precisar ver a etiqueta, vários de uma vez.</p></details>
         <details class="reveal"><summary>Como funciona o inventário patrimonial RFID?<svg class="ico"><use href="#i-plus"/></svg></summary><p class="ans">Cada bem recebe um identificador único, capturado por leitores e associado ao cadastro do ativo.</p></details>
         <details class="reveal"><summary>Qual a diferença entre tag On Metal e Off Metal?<svg class="ico"><use href="#i-plus"/></svg></summary><p class="ans">A On Metal é feita para ser aplicada sobre metal sem interferência no sinal. A Off Metal é para superfícies não metálicas, como mobília e impressoras. As SMTX5515, SMTX9522 e SMTX10534 servem para os dois tipos de superfície.</p></details>
         <details class="reveal"><summary>Qual tag usar em máquinas metálicas?<svg class="ico"><use href="#i-plus"/></svg></summary><p class="ans">Tags On Metal, especificadas conforme superfície, ambiente e distância de leitura. Para fixação com parafuso, há as SMTX8520 e SMTX6818.</p></details>

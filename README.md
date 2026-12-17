@@ -10,7 +10,13 @@ URL final: `https://lp.smartx.com.br/etiquetas-rfid` (canonical, sitemap e robot
 
 `index.html`: página única e autocontida (HTML, CSS e JS inline), mesma base visual e de código da LP 4. Única dependência externa: Google Fonts (Plus Jakarta Sans). Sem menu de navegação, sem botão de WhatsApp e sem formulário próprio.
 
-Seções: topo (H1 + selos; foto de tag aplicada com ondas RFID; atalhos para as 3 linhas) · números e logos de clientes (carrossel) · linhas de produto (3) · tabela técnica (10 modelos, com filtro por superfície e "Cotar" por modelo) · frase de autoridade + 4 dores do inventário patrimonial · aplicações (4) + vídeo de inventário patrimonial · etapas do atendimento (4) + dados que o cliente pode enviar (6) + vídeo "como funciona" · diferenciais (5) · perguntas frequentes (8, com FAQPage no JSON-LD) · faixa de CTA · cotação.
+Seções: topo (H1 + selos; foto de tag aplicada com ondas RFID; atalhos para as 3 linhas) · números e logos de clientes (carrossel) · linhas de produto (3) · tabela técnica (10 modelos, com filtro por superfície e "Cotar" por modelo) · frase de autoridade + 4 dores do inventário patrimonial · aplicações (4) + vídeo de inventário patrimonial · etapas do atendimento (4) + dados que o cliente pode enviar (6) + vídeo "como funciona" · diferenciais (5) · perguntas frequentes (9, com FAQPage no JSON-LD) · faixa de CTA · cotação.
+
+
+## Clientes em destaque e FAQ (revisão de 17/12/2026, LPs 2, 3, 4 e 5)
+
+- **Riachuelo, Renner e Havan** ficam numa fileira fixa de 3 cartões maiores (`.logos-featured`), logo abaixo de "Empresas que confiam na Smartx" e antes do carrossel, que segue com os demais logos. Os 3 logos foram copiados da LP 2 (antes esta LP tinha só os 10 de perfil industrial). A altura de cada logo é ajustada por `--h` no próprio `<img>` para os três terem o mesmo peso visual. No celular, os 3 cartões ficam um embaixo do outro. CSS no bloco "Clientes em destaque" no fim do `<style>`.
+- **"O que é RFID?"** é a primeira pergunta do FAQ, também no FAQPage do JSON-LD.
 
 ## Oferta (10 modelos em 3 linhas)
 
@@ -89,7 +95,7 @@ Tokens **provisórios** (grafite + âmbar do "X" do logo) no `:root`, iguais aos
   - liberar os números 95% / 100% / 0 para esta LP (ver "Números");
   - a foto do topo mostra uma tag de aço escrita "SMTN5515"; a SMTX5515 do catálogo é branca e flexível. Se a Smartx tiver foto real de tag aplicada num bem, troque o arquivo;
   - o conteúdo dos dois vídeos: as capas trazem claims proibidos, e o vídeo em si pode repetir;
-  - as 8 perguntas frequentes (escritas pela B2). A pergunta sobre localização foi reescrita sem "tempo real", que é claim proibido, e foi incluída "Qual a diferença entre tag On Metal e Off Metal?" para responder às buscas por tipo de superfície;
+  - as perguntas frequentes (escritas pela B2; "O que é RFID?" entrou como primeira a pedido do cliente). A pergunta sobre localização foi reescrita sem "tempo real", que é claim proibido, e foi incluída "Qual a diferença entre tag On Metal e Off Metal?" para responder às buscas por tipo de superfície;
   - logos: Albert Einstein, PwC e Google (sugeridos no briefing) não estão no site, então ficaram fora da autorização; foram usados 10 logos do site com perfil industrial e corporativo.
 - Lacunas do briefing sem resposta na página: "etiquetas rfid para logística" (só embalagens retornáveis), "gestão de inventário" (estoque × patrimônio), prazo de entrega, segurança para TI, argumento de Manutenção. O bloco Segmentos ficou fora (veredicto "insuficiente").
 - Quando esta LP entrar no ar, definir o destino de `inventario.smartx.com.br`.
